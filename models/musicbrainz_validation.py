@@ -66,10 +66,10 @@ for _, row in candidates_df.iterrows():
         row.get("mb_artist_credit")
     )
     
-    # mb_score=pd.to_numeric(
-    #     row.get("mb_Score"),
-    #     errors="coerce"
-    # )
+    mb_score=pd.to_numeric(
+        row.get("mb_Score"),
+        errors="coerce"
+    )
 
     language_code=row.get("mb_language_code")
 

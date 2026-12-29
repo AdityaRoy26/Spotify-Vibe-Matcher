@@ -3,7 +3,7 @@ import requests
 import time
 import os
 
-BASE_URL="https://musicbrainz.org/ws/2/release/"
+BASE_URL="https://musicbrainz.org/ws/2/"
 HEADERS={"User-Agent": "SpotifyVibeRecommender/0.1 (educational project)"}
 
 df=pd.read_csv("data/cleaned_songs.csv")
@@ -61,6 +61,9 @@ for index,row in sample_df.iterrows():
                 "album_name": album,
                 "lookup_status":"no match"
             })
+
+            continue
+
         for release in releases:
             artist_credits=release.get(
                 "artist-credit",[]
@@ -78,25 +81,27 @@ for index,row in sample_df.iterrows():
                 "text-representation",{}
             )
 
-            language_code=text_info.get("language")
-            script_code=text_info.get("script")
+            language_code=text_info.get("language","Unknown")
+            script_code=text_info.get("script","Unknown")
+
             result.append({
-                "track_id":row["track_id"],
-                "track_name":row["track_name"],
-                "artists":artist,
-                "album_name":album,
+                "track_id": row["track_id"],
+                "track_name": row["track_name"],
+                "artists": artist,
+                "album_name": album,
 
-                "mb_release_id":release.get("id"),
-                "mb_release_title":release.get("title"),
-                "mb_artist_credit":artist_name,
+                "mb_release_id": None,
+                "mb_release_title": None,
+                "mb_artist_credit": None,
+                "mb_score": None,
+                "mb_language_code": "Unknown",
+                "mb_script": "Unknown",
 
-                "mb_score":release.get("score"),
-                "mb_language_code":language_code,
-                "mb_script":script_code,
-
-                "lookup_status":"candidate_needs_review"
+                "lookup_status": "request_failed"
             })
-        print(f"Candidates found:{len(release)}")
+
+        print(f"Candidates found:{len(releases)}")
+        
     except requests.RequestException as error:
         print("API request failed",error)
         result.append({

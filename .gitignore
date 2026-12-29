@@ -1,7 +1,29 @@
+
+# Python virtual environments
 venv/
-.env
-.cache*
+.venv/
+env/
+
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
 
-models/*.joblib
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Generated datasets
+data/songs_dataset.csv
+data/cleaned_songs.csv
+data/musicbrainz_candidates.csv
+data/musicbrainz_review.csv
+
+# Temporary files
+*.log
+.DS_Store
